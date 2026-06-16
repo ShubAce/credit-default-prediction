@@ -1,0 +1,4 @@
+Cox PH = 0.7379	,
+XGBoost AFT =0.8878,
+XGBoost AFT Brier =0.2088
+DeepHit	=0.8173

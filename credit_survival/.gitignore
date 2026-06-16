@@ -44,7 +44,7 @@ pip-log.txt
 # --- Data, Models, & Outputs (Large/Generated Files) ---
 data/
 models/
-outputs/
+
 tmp_out/
 .credit/
 *.csv
