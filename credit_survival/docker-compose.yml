@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: credit-survival:latest
+    container_name: credit_survival_api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount data and models from host so you don't bake them into the image
+      - ./data:/app/data:ro          # read-only: data CSVs and parquets
+      - ./models:/app/models:ro      # read-only: trained model files
+      - ./outputs:/app/outputs       # read-write: plots and evaluation outputs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/src
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # Optional: Jupyter for running notebooks inside container
+  notebook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder    # has all deps including jupyter
+    image: credit-survival:notebook
+    container_name: credit_survival_notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./outputs:/app/outputs
+      - ./notebooks:/app/notebooks
+      - ./src:/app/src
+    environment:
+      - PYTHONPATH=/app/src
+    command: >
+      /build/venv/bin/jupyter notebook
+        --ip=0.0.0.0
+        --port=8888
+        --no-browser
+        --notebook-dir=/app/notebooks
+        --NotebookApp.token=''
+        --NotebookApp.password=''
+    profiles:
+      - notebook    # only starts with: docker compose --profile notebook up

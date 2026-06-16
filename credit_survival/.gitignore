@@ -1,0 +1,89 @@
+# ==============================================================================
+# Credit Default Prediction (credit_survival) - Git Ignore Configuration
+# ==============================================================================
+
+# --- Python Cache & Compiled Files ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Virtual Environments ---
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+pip-log.txt
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# --- Data, Models, & Outputs (Large/Generated Files) ---
+data/
+models/
+outputs/
+tmp_out/
+.credit/
+*.csv
+*.xlsx
+*.pkl
+*.pickle
+*.h5
+*.pt
+*.pth
+*.joblib
+*.npy
+*.npz
+
+# --- Testing & Code Quality ---
+.cache/
+.pytest_cache/
+.mypy_cache/
+cov-report/
+.coverage
+.coverage.*
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.benchmarks/
+
+# --- IDEs, Editors & System Files ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

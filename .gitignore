@@ -1,0 +1,15 @@
+# ==============================================================================
+# Credit Default Prediction - Root Git Ignore Configuration
+# ==============================================================================
+
+# --- Project Outputs & Data ---
+outputs/
+
+# --- IDEs, Editors & System Files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Subdirectories Gitignore ---
+# Individual subdirectories (like credit_survival) manage their own .gitignore files.
